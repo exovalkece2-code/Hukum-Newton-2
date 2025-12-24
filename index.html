@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hukum Newton II</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      line-height: 1.6;
+    }
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1e88e5;
+    }
+    .rumus {
+      background: #e3f2fd;
+      padding: 10px;
+      border-left: 5px solid #1e88e5;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    .animasi {
+      text-align: center;
+      margin-top: 20px;
+    }
+    canvas {
+      background: #fafafa;
+      border: 1px solid #ccc;
+    }
+    footer {
+      background: #1e88e5;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Hukum Newton II</h1>
+  <p>Materi Fisika SMA / Mahasiswa Pemula</p>
+</header>
+
+<section>
+  <h2>Pengantar / Apersepsi</h2>
+  <p>
+    Pernahkah kamu mendorong meja? Jika kamu mendorong dengan kuat, meja akan bergerak lebih cepat dibandingkan jika didorong pelan.
+    <b>Tahukah kamu</b> bahwa hubungan antara gaya, massa, dan percepatan benda ini dijelaskan oleh Hukum Newton II?
+    Hukum ini sangat penting untuk memahami gerak benda dalam kehidupan sehari-hari.
+  </p>
+</section>
+
+<section>
+  <h2>Pengertian Hukum Newton II</h2>
+  <p>
+    Hukum Newton II menyatakan bahwa <b>percepatan suatu benda sebanding dengan resultan gaya yang bekerja padanya dan berbanding terbalik dengan massanya</b>.
+    Artinya, semakin besar gaya yang diberikan pada suatu benda, maka semakin besar percepatannya, dan semakin besar massa benda, maka semakin kecil percepatannya.
+  </p>
+</section>
+
+<section>
+  <h2>Rumus Hukum Newton II</h2>
+  <div class="rumus">
+    ΣF = m × a
+  </div>
+  <p>Keterangan:</p>
+  <ul>
+    <li>ΣF = resultan gaya (Newton)</li>
+    <li>m = massa benda (kg)</li>
+    <li>a = percepatan (m/s²)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Contoh Soal</h2>
+  <p><b>Soal:</b><br>
+    Sebuah benda bermassa 2 kg didorong dengan gaya sebesar 10 N. Tentukan percepatan benda tersebut!
+  </p>
+  <p><b>Penyelesaian:</b></p>
+  <p>
+    Diketahui:<br>
+    m = 2 kg<br>
+    F = 10 N
+  </p>
+  <p>
+    Menggunakan rumus Hukum Newton II:<br>
+    a = F / m = 10 / 2 = 5 m/s²
+  </p>
+  <p><b>Jawaban:</b> Percepatan benda adalah 5 m/s².</p>
+</section>
+
+<section>
+  <h2>Animasi Sederhana Hukum Newton II</h2>
+  <p>Animasi berikut menunjukkan pengaruh gaya terhadap percepatan benda.</p>
+  <div class="animasi">
+    <canvas id="canvas" width="400" height="150"></canvas><br><br>
+    <button onclick="beriGaya()">Beri Gaya</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 | Media Pembelajaran Fisika</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  let x = 20;
+  let v = 0;
+  const m = 2; // massa
+  const F = 10; // gaya
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#1e88e5";
+    ctx.fillRect(x, 70, 40, 20);
+  }
+
+  function beriGaya() {
+    const a = F / m;
+    v += a;
+    x += v;
+
+    if (x > canvas.width) {
+      x = 20;
+      v = 0;
+    }
+    draw();
+  }
+
+  draw();
+</script>
+
+</body>
+</html>
